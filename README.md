@@ -3,7 +3,8 @@
 <p align="center"><b>Un jeu de chasse aux monstres tranquille, à jouer directement dans le navigateur.</b><br>
 Farme, équipe-toi, renais plus fort… et dissipe la brume, zone après zone.</p>
 
-<p align="center"><a href="https://frenchguyy.github.io/Brumeria/"><b>▶ Jouer à Brumeria</b></a></p>
+<p align="center"><a href="https://brumeria.noxrynstudio.com/brumeria.html"><b>▶ Jouer à Brumeria</b></a><br>
+<sub>brumeria.noxrynstudio.com — un jeu Noxryn Studio</sub></p>
 
 ---
 
@@ -31,7 +32,8 @@ Pas de prise de tête : tu peux jouer 2 minutes ou 2 heures, ta progression est 
 - **Renaissance** : recommence plus fort et gagne des **Cristaux**, puis débloque la **Renaissance avancée**.
 - **Arbre de compétences**, **niveau du chasseur** (1 → 200), **accessoires** et **33 familiers**.
 - **La Tour de Brume** : des étages de défis de plus en plus durs.
-- **Événements**, **succès**, **titres**, **apparences** et **clans**.
+- **Événements** (dont Noël : « La Brume d'hiver » et son calendrier de l'Avent), **succès**, **titres**, **apparences** et **clans**.
+- **Classement mondial**, **carte de chasseur** à partager et bouton **💬 Avis** pour nous donner ton idée.
 - **Vitesse ×1 / ×2 / ×3** et 3 niveaux de qualité graphique.
 
 > Le jeu n'a pas de fin : de nouvelles zones et de nouveaux monstres arrivent avec les mises à jour.
@@ -45,6 +47,9 @@ Pas de prise de tête : tu peux jouer 2 minutes ou 2 heures, ta progression est 
 Ta sauvegarde est enregistrée **sur ton appareil** et **copiée en ligne** : avec ta clé secrète (⚙️ Options → Sauvegarde en ligne),
 tu peux récupérer ta partie sur un autre téléphone. Chaque joueur a sa propre partie.
 
+> 🏠 **Nouvelle adresse** : Brumeria se joue maintenant sur **brumeria.noxrynstudio.com**. Si tu jouais à l'ancienne adresse
+> (frenchguyy.github.io/Brumeria), ouvre-la une fois : ta partie est envoyée automatiquement ici, rien n'est perdu.
+
 ## 🎨 Création originale
 
 Tout dans Brumeria est original : les monstres, les familiers, les décors,
@@ -53,7 +58,8 @@ les sons et la musique sont dessinés et générés directement par le code du j
 Exceptions : l'apparence du **chasseur** vient d'images fournies par l'auteur ;
 le **Seigneur du Néant** et son arène, ainsi que les **icônes illustrées** de l'interface (v78.3),
 ont été créés pour le projet par l'auteur avec un générateur d'images (ChatGPT).
-Le jeu en ligne entre joueurs (Clan, Arène) utilise la bibliothèque libre **PeerJS** (licence MIT, voir `PEERJS_LICENSE.txt`).
+Le jeu en ligne entre joueurs (Clan, Arène) utilise la bibliothèque libre **PeerJS** (licence MIT), copiée à côté du jeu
+(`peerjs.min.js`, licence dans `PEERJS_LICENSE.txt`).
 
 ---
 

@@ -49,6 +49,15 @@
   .tab .ti { display: block; font-size: 18px; margin-bottom: 1px; }
   .tab.dot::after { content: ""; position: absolute; top: 5px; right: 22%; width: 8px; height: 8px; border-radius: 50%; background: #e63946; }
   #skillBar { position: absolute; left: 8px; bottom: 8px; display: flex; flex-wrap: nowrap; gap: 5px; max-width: calc(100% - 130px); }
+  /* v78.4 : compétences, pouvoir de race et Frappe Brume dans une rangée sous le combat (plus rien ne cache les monstres) */
+  .advGrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 10px; }
+  .advB { border: 1px solid #3a3160; background: #1c1630; color: #9a98ad; border-radius: 10px; padding: 5px 0 4px; display: flex; flex-direction: column; align-items: center; font-size: 15px; }
+  .advB b { font-size: 11px; } .advB.ok { border-color: #ffd166; color: #fff; background: #3a1e2a; box-shadow: 0 0 8px #ffd16677; } .advB.got { color: #52d17c; } .advB.big.ok { background: #5a1e2a; }
+  #actBar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #120e22; border-top: 1px solid #2c2244; border-bottom: 1px solid #2c2244; flex: none; }
+  #actBar #skillBar { position: static; max-width: none; flex: 1; min-width: 0; }
+  #actBar #skillBtn, #actBar #rpowBtn { position: relative; inset: auto; bottom: auto; right: auto; flex: 0 0 auto; }
+  #actBar #skillBtn { width: 54px; height: 54px; font-size: 9px; }
+  #actBar #rpowBtn { width: 44px; height: 44px; }
   #skillBar.many { gap: 4px; } #skillBar.many .skB { width: 33px; height: 33px; font-size: 15px; border-width: 1.5px; }
   .skB { position: relative; width: 39px; height: 39px; border-radius: 50%; border: 2px solid #8ecae6; background: #23304a; font-size: 18px; color: #fff; overflow: hidden; padding: 0; }
   .skB .cdv { position: absolute; inset: 0; background: rgba(0,0,0,.62); display: none; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
@@ -290,6 +299,7 @@
   .cuSw button.energy { background: conic-gradient(#5ce1ff, #ffd166, #ff4d5e, #52ffa0, #c07cff, #5ce1ff) !important; }
   #custDone { margin: 8px 14px 14px; border: none; border-radius: 12px; padding: 12px; font-weight: 900; font-size: 16px; color: #1a1230; background: linear-gradient(180deg, #ffe08a, #ffb84a); box-shadow: 0 4px 0 #a8742a; }
   #newsBtn { position: absolute; top: 14px; right: 14px; border: 1px solid #5a4a8a; background: rgba(30,22,60,.75); color: #ffd166; font-weight: 800; font-size: 13px; padding: 8px 12px; border-radius: 12px; z-index: 2; }
+  #avisTBtn { position: absolute; top: 56px; right: 14px; border: 1px solid #5a4a8a; background: rgba(30,22,60,.75); color: #cdbcff; font-weight: 800; font-size: 13px; padding: 8px 12px; border-radius: 12px; z-index: 2; } /* v78.4 : sous Nouveautés */
   #newsBtn .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff4d5e; margin-left: 6px; vertical-align: 1px; box-shadow: 0 0 6px #ff4d5e; }
   #newsPanel { position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; background: rgba(8,8,20,.7); padding: 16px; }
   #newsPanel.show { display: flex; }
@@ -468,7 +478,7 @@
   .subTab.on { background: linear-gradient(180deg, #343a5c, #2a2e4a); box-shadow: 0 2px 6px rgba(0,0,0,.35); }
   .secTitle { border-bottom: 1px solid #262a44; padding-bottom: 6px; }
   .statsBox, .stat { box-shadow: 0 2px 6px rgba(0,0,0,.2); }
-  #toast { opacity: 0; transform: translate(-50%, 14px); transition: opacity .25s, transform .25s; background: linear-gradient(180deg, #2f3456, #23273e); border: 1px solid #3a4066; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.45); font-weight: 600; max-width: 92vw; white-space: normal; text-align: center; bottom: 26px; }
+  #toast { opacity: 0; transform: translate(-50%, 14px); transition: opacity .25s, transform .25s; background: linear-gradient(180deg, #2f3456, #23273e); border: 1px solid #3a4066; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.45); font-weight: 600; max-width: 92vw; white-space: normal; text-align: center; bottom: auto; top: 108px; } /* v78.4 : messages en haut, ils ne cachent plus les boutons */
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
   #modal { backdrop-filter: blur(3px); }
   #modalBox { animation: popIn .2s ease-out; border-radius: 18px; }
@@ -551,7 +561,8 @@
   #tsMenu #playBtn span { position: relative; z-index: 1; }
   #tsMenu #playBtn::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: shine 3.2s ease-in-out infinite; }
   @keyframes shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
-  .tsTiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; } /* v78.2 : 4 tuiles en 2 × 2 (Classement ajouté) */
+  .tsTiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; } /* v78.4 : les 4 tuiles sur une ligne (plus de place) */
+  .tsTiles .tsTile { padding: 8px 2px 7px; border-radius: 14px; } .tsTiles .tsTile small { display: none; } .tsTiles .tsTile span { font-size: 12px; } /* v78.2 : 4 tuiles en 2 × 2 (Classement ajouté) */
   #rankPanel { position: fixed; inset: 0; z-index: 45; display: none; align-items: center; justify-content: center; background: rgba(8,8,20,.78); padding: 12px; } #rankPanel.show { display: flex; }
   #rankClose { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: none; background: #343a5c; color: #fff; font-size: 18px; font-weight: 900; }
   .rkRow { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px; font-size: 13px; } .rkRow:nth-child(odd) { background: rgba(255,255,255,.04); }
@@ -597,12 +608,10 @@
     <button id="homeBtn" aria-label="Écran d'accueil"></button>
     <button id="towerExit">Quitter la Tour</button>
     <button id="bossBtn">⚔ Défier le boss</button>
-    <div id="skillBar"></div>
     <div id="frenzyBar"><i id="frenzyFill"></i></div>
     <div id="bossAlert">TAPE LE BOSS POUR CONTRER !</div>
-    <button id="skillBtn"><span class="in">FRAPPE<br>BRUME</span></button>
-    <button id="rpowBtn" aria-label="Pouvoir de race"><span class="in" id="rpowIc">🧑</span></button>
   </div>
+  <div id="actBar"><div id="skillBar"></div><button id="rpowBtn" aria-label="Pouvoir de race"><span class="in" id="rpowIc">🧑</span></button><button id="skillBtn"><span class="in">FRAPPE<br>BRUME</span></button></div>
 
   <div id="tabs">
     <button class="tab active" data-p="pUpg"><span class="ti">⚔️</span>Chasseur</button>
@@ -665,7 +674,8 @@
       <div class="opt"><span>Graphismes</span><span class="qualChips"><button class="smallBtn" data-q2="haute">Max</button> <button class="smallBtn" data-q2="normale">Haute</button> <button class="smallBtn" data-q2="eco">Économie</button></span></div>
       <div class="optSec">📦 Jeu et compte</div>
       <div class="opt"><span>📜 Nouveautés</span><button class="smallBtn" id="newsOpt">Voir</button></div>
-      <div class="opt"><span>🔄 Version <b>v78.3</b></span><button class="smallBtn" id="updBtn">Mettre à jour</button></div>
+      <div class="opt"><span>💬 Donner mon avis</span><button class="smallBtn" id="avisBtn">Écrire</button></div>
+      <div class="opt"><span>🔄 Version <b>v78.4</b></span><button class="smallBtn" id="updBtn">Mettre à jour</button></div>
       <div class="opt"><span>🔑 Transférer ma partie</span><span><button class="smallBtn" id="sendBtn">Envoyer</button> <button class="smallBtn" id="recvBtn">Récupérer</button></span></div>
       <div class="opt"><span>☁️ Sauvegarde en ligne <small id="cloudInfo" style="color:#9a98ad"></small></span><span><button class="smallBtn" id="cloudBtn">Ma clé</button> <button class="smallBtn" id="cloudGet">Récupérer</button></span></div>
       <div class="opt"><span>🛟 Sauvegardes de secours</span><button class="smallBtn" id="bakBtn">Voir</button></div>
@@ -675,7 +685,7 @@
       <div class="optSec">⚙️ Autre</div>
       <div class="opt"><span>📘 Tutoriel</span><button class="smallBtn" id="tutoAgain">Revoir</button></div>
       <div class="opt"><span>Recommencer à zéro</span><button class="smallBtn danger" id="resetBtn">Effacer</button></div>
-      <p style="font-size:12px;color:#777;text-align:center;margin-top:14px">Brumeria v78.3 — sauvegarde automatique</p>
+      <p style="font-size:12px;color:#777;text-align:center;margin-top:14px">Brumeria v78.4 — sauvegarde automatique</p>
     </div>
   </div>
   </div>
@@ -689,6 +699,7 @@
   <canvas id="titleHero"></canvas>
   <div id="tsLoad"><i id="tsLoadFill"></i></div><div id="tsLoadTxt">Chargement…</div>
   <button id="newsBtn">📜 Nouveautés<span class="dot" id="newsDot"></span></button>
+  <button id="avisTBtn">💬 Avis</button>
   <div id="tsMenu">
     <button id="playBtn"><span>JOUER</span></button>
     <div class="tsTiles">
@@ -699,7 +710,7 @@
     </div>
   </div>
   <div id="tsLore"><b id="tsLoreTitle"></b><span id="tsLoreTxt"></span></div>
-  <div class="tsVer">v78.3</div></div>
+  <div class="tsVer">v78.4</div></div>
 <div id="clanPanel"><div id="custBox"><div id="custHead">🛡️ Clan</div><button id="clanClose" aria-label="Fermer">✕</button><div id="clanBody" style="overflow-y:auto;padding:6px 14px 10px"></div></div></div>
 <div id="rankPanel"><div id="custBox"><div id="custHead">🏆 Classement mondial</div><button id="rankClose" aria-label="Fermer">✕</button><div id="rankBody" style="overflow-y:auto;padding:6px 14px 12px"></div></div></div>
 <div id="custPanel"><div id="custBox"><div id="custHead">👤 Ton chasseur</div><button id="custClose" aria-label="Fermer">✕</button><div id="custPrevWrap"><canvas id="custPrev"></canvas></div><div id="custBody"></div><button id="custDone">Terminé</button></div></div>
@@ -914,7 +925,7 @@ function newState() {
     tree: {}, bonusPts: 0, music: true,
     stats: { bossKills: 0, taps: 0, legend: 0, items: 0, forges: 0, rares: 0, skills: 0, quests: 0, time: 0, bestHit: 0, goldTotal: 0 },
     ach: {}, daily: null, bestiary: {}, pets: {}, pet: null,
-    quality: "normale", q26: true, autoSell: { on: false, maxRar: 0, keepBetter: true }, gems: {}, login: { last: null, day: 1, claimed: false }, exp: {}, invDay: null, cls: "spectre", look: { coat: 0, trim: 0, hair: 0, sex: "h", hs: 0, skin: 1, eye: 0 }, owned: {}, title: "novice", tower: { best: 0 }, tutoDone: false, bagBuy: 0, vbNext: 0, vbKills: 0, hlv: 1, hxp: 0, petsOn: [], accOn: [], autoFuse: { on: false, maxRar: 1 }, autoExp: { on: false, h: 4 }, race: "humain", rerolls: 0, rrPity: 0, rrPack: false, raceSeen: { humain: 1 }, clan: null, clanC: 0, autoPow: true, ecus: 0, wkd: null, seenVer: 0 };
+    quality: "normale", q26: true, gift10: 0, autoSell: { on: false, maxRar: 0, keepBetter: true }, gems: {}, login: { last: null, day: 1, claimed: false }, exp: {}, invDay: null, cls: "spectre", look: { coat: 0, trim: 0, hair: 0, sex: "h", hs: 0, skin: 1, eye: 0 }, owned: {}, title: "novice", tower: { best: 0 }, tutoDone: false, bagBuy: 0, vbNext: 0, vbKills: 0, hlv: 1, hxp: 0, petsOn: [], accOn: [], autoFuse: { on: false, maxRar: 1 }, autoExp: { on: false, h: 4 }, race: "humain", rerolls: 0, rrPity: 0, rrPack: false, raceSeen: { humain: 1 }, clan: null, clanC: 0, autoPow: true, ecus: 0, wkd: null, seenVer: 0 };
 }
 let S = newState();
 let loadedOK = false; // tant que la sauvegarde n'est pas chargée, on n'écrit JAMAIS dessus
@@ -975,7 +986,7 @@ function load() {
     if (raw && !readable(raw)) raw = recoverRaw(raw);
     if (raw) backupRaw(raw);
     if (raw && ROLLBACK_TO) { const r2 = tryRollback(raw); if (r2 !== raw) localStorage.setItem(SAVE_KEY, r2); }
-    if (raw) { const d = JSON.parse(raw); S = Object.assign(newState(), d); S.upg = Object.assign(newState().upg, d.upg || {}); S.equip = Object.assign(newState().equip, d.equip || {}); S.pupg = Object.assign(newState().pupg, d.pupg || {}); S.tree = d.tree || {}; S.stats = Object.assign(newState().stats, d.stats || {}); S.ach = d.ach || {}; S.bestiary = d.bestiary || {}; S.pets = d.pets || {}; S.look = Object.assign(newState().look, d.look || {}); S.autoSell = Object.assign(newState().autoSell, d.autoSell || {}); S.autoFuse = Object.assign(newState().autoFuse, d.autoFuse || {}); if (!d.q26) { S.quality = "normale"; S.q26 = true; } S.gems = d.gems || {}; S.login = Object.assign(newState().login, d.login || {}); S.exp = d.exp || {}; S.owned = d.owned || {}; S.tower = Object.assign({ best: 0 }, d.tower || {}); S.best = Math.max(S.best || 1, S.maxLevel); if (!Array.isArray(d.petsOn)) S.petsOn = d.pet ? [d.pet] : []; if (!Array.isArray(d.accOn)) S.accOn = []; migrate(d.ver || 0); }
+    if (raw) { const d = JSON.parse(raw); S = Object.assign(newState(), d); if (d.gift10 === undefined) S.gift10 = 2; /* v78.4 : le cadeau des 10 minutes est pour les nouveaux joueurs */ S.upg = Object.assign(newState().upg, d.upg || {}); S.equip = Object.assign(newState().equip, d.equip || {}); S.pupg = Object.assign(newState().pupg, d.pupg || {}); S.tree = d.tree || {}; S.stats = Object.assign(newState().stats, d.stats || {}); S.ach = d.ach || {}; S.bestiary = d.bestiary || {}; S.pets = d.pets || {}; S.look = Object.assign(newState().look, d.look || {}); S.autoSell = Object.assign(newState().autoSell, d.autoSell || {}); S.autoFuse = Object.assign(newState().autoFuse, d.autoFuse || {}); if (!d.q26) { S.quality = "normale"; S.q26 = true; } S.gems = d.gems || {}; S.login = Object.assign(newState().login, d.login || {}); S.exp = d.exp || {}; S.owned = d.owned || {}; S.tower = Object.assign({ best: 0 }, d.tower || {}); S.best = Math.max(S.best || 1, S.maxLevel); if (!Array.isArray(d.petsOn)) S.petsOn = d.pet ? [d.pet] : []; if (!Array.isArray(d.accOn)) S.accOn = []; migrate(d.ver || 0); }
   } catch (e) {}
   sanitize();
   loadedOK = true; claimTab();
@@ -1230,6 +1241,7 @@ function makeMonster(n) {
   if (br) { mon.type = br[0]; mon.color = br[2]; mon.brume = true; mon.hat = null; mon.horns = false; mon.name = br[1] + (elite ? " " + ELITE[elite].n.split(" ")[1] : ""); }
   if (br && !(S.bestiary || {})[br[0]]) setTimeout(() => toast("🌫️ Une créature de la Brume : <b>" + br[1] + "</b> ! (Journal → Bestiaire)"), 400);
   if (elite) { if (!br) mon.name = ELITE[elite].n + " " + mon.name.split(" ")[0]; mon.scale *= 1.15; setTimeout(() => toast(ELITE[elite].i + " Monstre élite : " + ELITE[elite].d), 200); }
+  if (xmasOn() && !boss && !br && !rare && Math.random() < 0.5) { mon.hat = "bonnet"; mon.hatColor = "#d62828"; } // v78.4 : bonnets de Noël
   if (rare) { mon.color = "#ffd166"; mon.hat = "couronne"; setTimeout(() => toast(ic("coin") + " Un monstre doré apparaît !"), 200); sfx("rare"); }
   return mon;
 }
@@ -1376,7 +1388,7 @@ function rollLoot(boss, rareMon) {
   S.stats.items++; countRar(ri); qProg("loot");
   if (ri >= R_DIAM) noticeItem(it);
   if (autoSellIt(it)) return;
-  if (S.inv.length >= bagMax()) { const price = sellPrice(it); S.gold += price; toast("Sac plein : objet vendu +" + fmt(price) + " " + COIN); return; }
+  if (S.inv.length >= bagMax()) { const price = sellPrice(it); S.gold += price; autoMsg.sold++; autoMsg.soldG += price; return; } // v78.4 : regroupé (voir autoMsgFlush)
   S.inv.push(it); autoFuse();
   addFloat("★ " + RARITY[ri].name, RTXT[ri], ri >= 4 ? 24 : 18, -70);
   sfx(ri >= 2 ? "rare" : "loot");
@@ -2635,6 +2647,17 @@ const FUSE_TOP = R_MYTH - 1;                        // on peut fusionner jusqu'�
 const fuseLocked = r => r + 1 >= R_EMER && !S.won;  // Émeraude et plus : il faut avoir fini les 1000 niveaux
 const fusePct = r => Math.round(FUSE_CH[r] * 100);
 function fuseOk(i) { return !i.lock && !(i.plus > 0) && !(i.gems && i.gems.some(Boolean)); }
+// v78.4 : messages automatiques regroupés (fusion auto, sac plein) pour ne pas recouvrir l'écran sans arrêt
+const autoMsg = { fuse: 0, best: -1, fail: 0, sold: 0, soldG: 0 };
+function autoMsgFlush() {
+  const m = autoMsg, p = [];
+  if (m.fuse) p.push(ic("anvil") + " Fusion auto : " + m.fuse + " objet" + (m.fuse > 1 ? "s" : "") + " créé" + (m.fuse > 1 ? "s" : "") + ' (meilleur : <span class="c' + m.best + '">' + RARITY[m.best].name + "</span>)");
+  if (m.fail) p.push(m.fail + " fusion" + (m.fail > 1 ? "s" : "") + " ratée" + (m.fail > 1 ? "s" : "") + " (revendues en or)");
+  if (m.sold) p.push("🎒 Sac plein : " + m.sold + " objet" + (m.sold > 1 ? "s" : "") + " vendu" + (m.sold > 1 ? "s" : "") + " +" + fmt(m.soldG) + " " + COIN);
+  m.fuse = m.fail = m.sold = m.soldG = 0; m.best = -1;
+  if (p.length) toast(p.join("<br>"));
+}
+setInterval(autoMsgFlush, 30000);
 function autoFuse() { // fusion automatique (option de la Forge)
   const a = S.autoFuse; if (!a || !a.on) return;
   let made = [], fails = 0;
@@ -2646,8 +2669,9 @@ function autoFuse() { // fusion automatique (option de la Forge)
       const it = fuse(r, use, true); if (it) made.push(it); else fails++;
     }
   }
-  if (fails) setTimeout(() => toast(ic("anvil") + " Fusion auto : " + fails + " échec" + (fails > 1 ? "s" : "") + " (objets détruits, revendus en or)"), made.length ? 1400 : 0);
-  if (made.length) { const best = made.reduce((x, y) => y.rar > x.rar ? y : x); toast(ic("anvil") + " Fusion auto : " + made.length + " objet" + (made.length > 1 ? "s" : "") + " créé" + (made.length > 1 ? "s" : "") + ' (meilleur : <span class="c' + best.rar + '">' + RARITY[best.rar].name + "</span>)"); if (curSub("b") === "sForge") refreshForge(); }
+  // v78.4 : plus un message à chaque fusion : un résumé toutes les 30 s (tout de suite si un objet Légendaire ou mieux est créé)
+  if (fails) autoMsg.fail += fails;
+  if (made.length) { const best = made.reduce((x, y) => y.rar > x.rar ? y : x); autoMsg.fuse += made.length; autoMsg.best = Math.max(autoMsg.best, best.rar); if (best.rar >= 3) autoMsgFlush(); if (curSub("b") === "sForge") refreshForge(); }
 }
 function fuse(rar, forced, silent) {
   const list = forced || S.inv.filter(i => i.rar === rar && fuseOk(i)).sort((a, b) => a.val - b.val).slice(0, FUSE_N);
@@ -2856,7 +2880,7 @@ function refreshQuests() {
 function updateJournalDot() {
   const t = document.querySelector('.tab[data-p="pJour"]'); if (!t) return;
   const q = S.daily && (S.daily.q.some(x => x.p >= x.n && !x.claimed) || (!S.daily.bonus && S.daily.q.every(x => x.claimed)));
-  t.classList.toggle("dot", !!q || ACH.some(achReady));
+  t.classList.toggle("dot", !!q || ACH.some(achReady) || advReady());
 }
 
 /* ================== SOUS-ONGLETS ================== */
@@ -3073,7 +3097,7 @@ const HS_F = [["auto", "Selon la classe"], ["longf", "Longs"], ["couettes", "Cou
 const BEARDS = ["Aucune", "Courte", "Bouc", "Longue", "Moustache"];
 const MARKS = ["Aucune", "Cicatrice", "Peinture de guerre", "Taches de rousseur", "Tatouage de brume", "Maquillage"];
 const HACC = ["Aucun", "Bandeau", "Cache-œil", "Lunettes", "Boucles d'oreilles", "Couronne de fleurs", "Bandana"];
-const SCARVES = [["Aucune", null], ["Rouge", "#d23a48"], ["Bleue", "#3a7ad2"], ["Verte", "#3aa86a"], ["Dorée", "#e0b040"], ["Violette", "#8a4ad2"], ["Blanche", "#e8ecf4"], ["Noire", "#22242e"], ["Du clan", "clan"], ["Royale", "#6a2ab0"], ["Flammes", "#ff6a1a"]];
+const SCARVES = [["Aucune", null], ["Rouge", "#d23a48"], ["Bleue", "#3a7ad2"], ["Verte", "#3aa86a"], ["Dorée", "#e0b040"], ["Violette", "#8a4ad2"], ["Blanche", "#e8ecf4"], ["Noire", "#22242e"], ["Du clan", "clan"], ["Royale", "#6a2ab0"], ["Flammes", "#ff6a1a"], ["D'hiver", "#c8102e"]]; // v78.4 : écharpe d'hiver (calendrier de l'Avent)
 const scarfOwned = i => i < 8 || S.owned["sc" + i];
 const hsKey = L => L.hk || (HSTYLES[L.hs] || HSTYLES[0])[0];
 const LOOK_PRICE = 4;
@@ -3102,6 +3126,7 @@ const TITLES = [{ id: "novice", name: "Novice", ok: () => true }]
     { id: "vb1", name: "Fléau du Néant", ok: () => (S.vbKills || 0) >= 1 },
     { id: "t_pil", name: "Pilier du clan", ok: () => !!(S.owned && S.owned.t_pil) },
     { id: "t_leg", name: "Légende du clan", ok: () => !!(S.owned && S.owned.t_leg) },
+    { id: "t_noel", name: "Chasseur des neiges", ok: () => !!(S.owned && S.owned.t_noel) },
     { id: "ar25", name: "Champion de l'Arène", ok: () => (S.arenaBest || 0) >= 25 },
     { id: "ard30", name: "Roi du Cauchemar", ok: () => (arBestD()[3] || 0) >= 30 },
     { id: "arc25", name: "Âme de la meute", ok: () => (S.arenaCoop || 0) >= 25 }
@@ -3114,6 +3139,33 @@ function drawHeroPreview(c, tt = 1.3, sz = 150) {
   const kk = Math.min(sz * 0.8 / V.h, sz * 0.95 / V.w); // tout le personnage tient dans la case
   x.setTransform(DPR, 0, 0, DPR, 0, 0); heroBlit(x, V, (sz - V.w * kk) / 2 + V.fx * kk, sz - 6, tt, { h: V.h * kk / V.small });
 }
+// ===== v78.4 : CARTE DE CHASSEUR à partager (Chasseur → Héros) =====
+function makeCard() {
+  const Wc = 1080, Hc = 1350, c = document.createElement("canvas"); c.width = Wc; c.height = Hc; const g = c.getContext("2d");
+  const bg = g.createRadialGradient(Wc / 2, Hc * 0.45, 80, Wc / 2, Hc * 0.45, Hc * 0.75); bg.addColorStop(0, "#3a2066"); bg.addColorStop(0.55, "#1a1030"); bg.addColorStop(1, "#0b0816");
+  g.fillStyle = bg; g.fillRect(0, 0, Wc, Hc);
+  g.strokeStyle = "#ffd16688"; g.lineWidth = 6; g.strokeRect(24, 24, Wc - 48, Hc - 48); g.strokeStyle = "#8a6ad2aa"; g.lineWidth = 2; g.strokeRect(40, 40, Wc - 80, Hc - 80);
+  const logo = document.querySelector(".tsLogoImg"); if (logo && logo.complete && logo.naturalWidth) { const lw = 760, lh = lw * logo.naturalHeight / logo.naturalWidth; g.save(); g.globalCompositeOperation = "screen"; g.drawImage(logo, (Wc - lw) / 2, 50, lw, lh); g.restore(); } // le fond noir du logo disparaît
+  const t = document.createElement("canvas"); drawHeroPreview(t, 1.3, 260); g.save(); g.shadowColor = "#b07cff"; g.shadowBlur = 40; g.drawImage(t, Wc / 2 - 260, 470, 520, 520); g.restore();
+  const name = (S.rankName || S.pseudo || "Chasseur").slice(0, 16), title = (TITLES.find(x => x.id === S.title) || TITLES[0]).name, race = (RACES[S.race] || RACES.humain).name;
+  g.textAlign = "center"; g.fillStyle = "#ffffff"; g.font = "900 78px system-ui, sans-serif"; g.fillText(name, Wc / 2, 1060);
+  g.fillStyle = "#ffd166"; g.font = "700 38px system-ui, sans-serif"; g.fillText("« " + title + " » · " + CL().name + " · " + race, Wc / 2, 1112);
+  const top = Object.keys(S.modeDone || {}).filter(k => S.modeDone[k]).map(Number), m = S.mode || 0, done = top.length ? Math.max(...top) : -1;
+  const lines = [(done >= 0 ? "✔ " + modeName(done) + " terminé" + (m > done ? " · " + modeName(m) + " niv. " + fmt(S.maxLevel) : "") : modeName(m) + " · niveau " + fmt(S.maxLevel)),
+    "Chasseur niv. " + (S.hlv || 1) + " · " + fmt(S.rebirths || 0) + " renaissance" + ((S.rebirths || 0) > 1 ? "s" : "") + (rankData && rankData.me && rankData.me.inscrit ? " · " + rankData.me.rang + "ᵉ mondial" : "")];
+  g.fillStyle = "#ece6ff"; g.font = "700 40px system-ui, sans-serif"; lines.forEach((l, i) => g.fillText(l, Wc / 2, 1180 + i * 54));
+  g.fillStyle = "#a89cc8"; g.font = "600 30px system-ui, sans-serif"; g.fillText("Joue toi aussi : " + (location.host ? location.host + location.pathname.replace(/[^/]*$/, "") : "Brumeria"), Wc / 2, 1296);
+  return c;
+}
+function openCard() {
+  let c; try { c = makeCard(); } catch (e) { toast("Impossible de créer la carte"); return; }
+  const url = c.toDataURL("image/png");
+  modal("📸 Ma carte de chasseur", "<img src='" + url + "' style='width:100%;border-radius:12px'><br><small style='color:#9a98ad'>Partage-la avec tes potes !</small>",
+    [{ t: "📤 Partager", keep: true, f: () => c.toBlob(b => { const f = new File([b], "brumeria-chasseur.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: "Brumeria", text: "Mon chasseur dans Brumeria !" }).catch(() => {});
+        else { const a = document.createElement("a"); a.href = url; a.download = "brumeria-chasseur.png"; a.click(); toast("📸 Image enregistrée"); } }) },
+     { t: "Fermer", alt: true }]);
+}
 function refreshHero() {
   let h = '<div class="heroTop"><canvas id="heroPrev"></canvas><div><b style="font-size:18px">' + CL().name + '</b><br><span class="titleTxt">« ' + ((TITLES.find(x => x.id === S.title) || TITLES[0]).name) + ' »</span><br><span style="font-size:12px;color:#9a98ad">' + CL().weapon + " · " + CL().desc + "</span></div></div>";
   if (S.clan) h += '<div class="hint" style="text-align:center">' + clanBadge() + " " + esc(S.clan.info.name) + " · niveau " + clanLvl() + "</div>";
@@ -3123,7 +3175,7 @@ function refreshHero() {
     h += '<div class="upg' + (act ? " petCard act" : "") + '"><div class="upgIcon">' + ic(c.icon) + '</div><div class="upgTxt"><div class="upgName">' + c.name + ' <span class="lv">' + c.weapon + '</span></div><div class="upgDesc">' + (ok ? c.desc : ic("lock") + " Atteins le niveau " + c.unlock) + "</div></div>" +
       '<button class="buy" data-cls="' + id + '"' + (ok && !act ? "" : " disabled") + ">" + (act ? "Actif" : ok ? "Choisir" : "🔒") + "</button></div>";
   }
-  h += '<div class="secTitle"><span>' + ic("palette") + ' Apparence</span></div><button class="custOpen" id="heroCust">👤 Personnaliser mon chasseur</button>';
+  h += '<div class="secTitle"><span>' + ic("palette") + ' Apparence</span></div><button class="custOpen" id="heroCust">👤 Personnaliser mon chasseur</button><button class="custOpen" id="heroCard" style="margin-top:6px">📸 Partager ma carte</button>';
   const got = TITLES.filter(x => x.ok());
   h += '<div class="secTitle"><span>' + ic("medal") + ' Titres</span><span style="font-size:11px;color:#9a98ad">' + got.length + " / " + TITLES.length + " · débloqués avec les succès et la Tour</span></div><div class=\"titleList\">";
   for (const x of got) h += '<button class="titleChip' + ((S.title || "novice") === x.id ? " on" : "") + '" data-ti="' + x.id + '">' + x.name + "</button>";
@@ -3133,7 +3185,7 @@ function refreshHero() {
   $("heroPanel").innerHTML = h; bindAmeShop();
   drawHeroPreview($("heroPrev"));
   $("heroPanel").querySelectorAll("[data-cls]").forEach(b => b.onclick = () => { S.cls = b.dataset.cls; heroShots = []; sfx("rare"); refreshHero(); refreshStats(); save(); });
-  $("heroCust").onclick = openCust;
+  $("heroCust").onclick = openCust; $("heroCard").onclick = openCard;
   $("heroPanel").querySelectorAll("[data-ti]").forEach(b => b.onclick = () => { S.title = b.dataset.ti; sfx("buy"); refreshHero(); save(); });
 }
 
@@ -3463,6 +3515,34 @@ function counterTap(m) {
 function addFloatAt(x, y, txt, c, size) { floats.push({ txt, c, size, x, y, life: 1 }); }
 
 /* ================== CALENDRIER DE CONNEXION ================== */
+// ===== v78.4 : NOËL « La Brume d'hiver » (du 1er décembre au 6 janvier) =====
+const xmasOn = () => { const d = new Date(gNow()); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); };
+const advYear = () => { const d = new Date(gNow()); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); };
+const advToday = () => { const d = new Date(gNow()); return d.getMonth() === 11 ? Math.min(24, d.getDate()) : 24; }; // après Noël : les cases oubliées restent ouvrables jusqu'au 6 janvier
+function advState() { if (!S.advent || S.advent.y !== advYear() || !Array.isArray(S.advent.got)) S.advent = { y: advYear(), got: [] }; return S.advent; }
+function advReady() { if (!xmasOn()) return false; const a = advState(), t = advToday(); for (let i = 1; i <= t; i++) if (!a.got.includes(i)) return true; return false; }
+const ADV = d => d === 24 ? { ic: () => "🎁", give: () => { S.owned.sc11 = true; S.owned.t_noel = true; S.perles += 20; return "🧣 <b>Écharpe d'hiver</b> (👤 Personnaliser) + 🏅 titre <b>« Chasseur des neiges »</b> + 20 " + PERLE; } }
+  : LOGIN[d % 6 === 0 ? 6 : (d - 1) % 6];
+function openAdvent() {
+  if (!xmasOn()) { toast("🎄 Le calendrier de l'Avent revient le 1er décembre !"); return; }
+  const a = advState(), t = advToday();
+  let h = "Une case par jour jusqu'à Noël. Un jour oublié ? Tu peux encore l'ouvrir jusqu'au 6 janvier.<div class='advGrid'>";
+  for (let d = 1; d <= 24; d++) { const got = a.got.includes(d), ok = d <= t && !got; h += "<button class='advB" + (got ? " got" : ok ? " ok" : "") + (d === 24 ? " big" : "") + "' data-adv='" + d + "'" + (ok ? "" : " disabled") + "><b>" + d + "</b><span>" + (got ? "✓" : ok ? ADV(d).ic() : "🔒") + "</span></button>"; }
+  modal("🎄 Calendrier de l'Avent", h + "</div>", [{ t: "Fermer", alt: true }]);
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => advClaim(+b.dataset.adv));
+}
+function advClaim(d) {
+  const a = advState(); if (!xmasOn() || !(d >= 1 && d <= 24) || a.got.includes(d) || d > advToday()) return;
+  a.got.push(d); const txt = ADV(d).give(); sfx("rare"); vib(40); save(); closeModal();
+  setTimeout(() => { modal("🎁 Case " + d, txt, [{ t: "Super !", f: openAdvent }]); refreshTop(); try { refreshJournal(); updateJournalDot(); } catch (e) {} }, 180);
+}
+let xsnow = [];
+// v78.4 : cadeau de bienvenue après 10 minutes de jeu (nouvelles parties seulement : gift10 0 = à venir, 1 = reçu, 2 = ancien joueur)
+setInterval(() => {
+  if (!loadedOK || saveLock || tower || arenaOn || S.gift10 !== 0 || (S.playSec || 0) < 600 || document.body.classList.contains("tsOn")) return;
+  S.gift10 = 1; const txt = LOGIN[6].give(); sfx("rare"); save(); refreshTop();
+  modal("🎁 Cadeau de bienvenue", "Merci d'avoir joué 10 minutes à Brumeria ! Voici un petit cadeau pour ta chasse :<br><br><b>" + txt + "</b>", [{ t: "Merci !" }]);
+}, 5000);
 const LOGIN = [
   { txt: "Or", ic: () => COIN, give: () => { const g = farmGold() * 40; S.gold += g; return "+" + fmt(g) + " " + COIN; } },
   { txt: "2 gemmes", ic: () => gemIcon("rubis", 22), give: () => { const a = randGem(), b = randGem(); addGem(a); addGem(b); return GEMS[a].name + " + " + GEMS[b].name; } },
@@ -3526,6 +3606,7 @@ function spinWheel() {
 }
 function eventsHtml() {
   let h = '<div class="evBox"><div class="evTitle">' + icP("evenements", "evI") + " Événements</div>"; // v78.3 : icônes illustrées
+  if (xmasOn()) h += '<div class="evRow' + (advReady() ? " on" : "") + '"><span>🎄 <b>Calendrier de l\'Avent</b><br><small>Une surprise par jour jusqu\'à Noël, et un grand cadeau le 24</small></span><button class="' + (advReady() ? "buy" : "smallBtn") + '" id="advBtn">' + (advReady() ? "Ouvrir" : "Voir") + "</button></div>"; // v78.4
   h += '<div class="evRow' + (wheelReady() ? " on" : "") + '"><span>' + icP("recompenses", "evI") + ' <b>Roue de la fortune</b><br><small>Un tour gratuit par jour : or, Âmes, gemmes, Cristaux, boost d\'or ou objet</small></span>' + (wheelReady() ? '<button class="smallBtn" id="wheelBtn">Tourner</button>' : "<em>Demain</em>") + "</div>";
   h += '<div class="evRow' + (evWeekend() ? " on" : "") + '"><span>' + icP("or_pieces", "evI") + " <b>Week-end doré</b><br><small>Or ×2 le samedi et le dimanche</small></span><em>" + (evWeekend() ? "ACTIF" : "samedi") + "</em></div>";
   h += '<div class="evRow' + (evInvasion() ? " on" : "") + '"><span>' + icP("invasion", "evI") + " <b>Invasion de Brume</b><br><small>Un boss géant, le mercredi et le samedi. Gemmes, Cristaux et objet Légendaire.</small></span>" +
@@ -3542,6 +3623,7 @@ function bindEvents() {
   const ab = $("arEvBtn"); if (ab) ab.onclick = openArena;
   const vbb = $("vbBtn"); if (vbb) vbb.onclick = () => modal("🌑 Le Seigneur du Néant", '<img src="' + VB_IMG_SRC + '" style="width:200px;max-width:70%;filter:drop-shadow(0 0 14px #9b3cff)"><br>Niveau <b>' + vbLevel() + "</b> · " + VB_TIME + " secondes pour le vaincre.<br>Sous la moitié de sa vie, il se déchaîne !", [{ t: "Plus tard", alt: true }, { t: "Combattre !", f: startVoidBoss }]);
   const c = $("calBtn"); if (c) c.onclick = showLogin;
+  const adv = $("advBtn"); if (adv) adv.onclick = openAdvent;
   const wb = $("wheelBtn"); if (wb) wb.onclick = openWheel;
 }
 function startInvasion() {
@@ -3645,7 +3727,8 @@ function showTitle(then, quick) {
   $("tsLoad").style.opacity = quick ? 0 : 1; $("tsLoadTxt").style.opacity = quick ? 0 : 1;
   document.body.classList.add("tsOn"); try { titleScene(); } catch (e) {}
   let li = Math.floor(Math.random() * LORE.length);
-  const showLore = () => { const el = $("tsLore"); el.classList.remove("in"); setTimeout(() => { $("tsLoreTitle").textContent = LORE[li][0]; $("tsLoreTxt").textContent = LORE[li][1]; el.classList.add("in"); li = (li + 1) % LORE.length; }, 250); };
+  $("tsLore").onclick = () => { if (xmasOn()) openAdvent(); };
+  const showLore = () => { const el = $("tsLore"); el.classList.remove("in"); setTimeout(() => { if (xmasOn()) { $("tsLoreTitle").textContent = "🎄 La Brume d'hiver"; $("tsLoreTxt").textContent = advReady() ? "Une case du calendrier de l'Avent t'attend : touche ici !" : "Calendrier de l'Avent : reviens demain pour la case suivante."; el.classList.add("in"); return; } /* v78.4 */ $("tsLoreTitle").textContent = LORE[li][0]; $("tsLoreTxt").textContent = LORE[li][1]; el.classList.add("in"); li = (li + 1) % LORE.length; }, 250); };
   showLore(); const loreTimer = setInterval(showLore, 5000);
   // chargement : on prépare le décor, les images et les sons pendant que la barre avance
   const steps = [() => { resize(); }, () => { try { buildLayers(); layerKey = layerLevel(S.level) + "|" + W + "|" + H + "|" + DPR; } catch (e) {} }, () => { glowSprite(); ensureOff(); }, () => { HC = heroColors(); }, () => {}];
@@ -3832,7 +3915,8 @@ const heroX = () => W * 0.26;
 const monX = () => mon ? mon.px : W * 0.7;
 const monY = () => groundY() + (mon ? mon.py : 0);
 
-function addFloat(txt, c, size, dy = 0) { floats.push({ txt, c, size, x: monX() + rand(-25, 25), y: monY() - 90 + dy, life: 1 }); }
+let floatN = 0; // v78.4 : chiffres étalés en éventail (ne s'empilent plus au même endroit)
+function addFloat(txt, c, size, dy = 0) { const k = floatN++ % 4; floats.push({ txt, c, size: size * 0.75, x: monX() + rand(-45, 45), y: monY() - 90 + dy - k * 16, life: 1 }); }
 
 /* --- couleurs --- */
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
@@ -4124,6 +4208,12 @@ function glowSprite() {
 }
 /* --- météo devant la scène : neige, feuilles, lucioles --- */
 function drawForeground(t, dt) {
+  if (xmasOn() && S.quality !== "eco") { // v78.4 : neige de Noël dans toutes les zones
+    while (xsnow.length < 24) xsnow.push({ x: Math.random() * W, y: Math.random() * H, v: rand(0.5, 1.2), p: Math.random() * 6 });
+    ctx.save(); ctx.globalAlpha = 0.75; ctx.fillStyle = "#ffffff";
+    for (const w of xsnow) { w.y += 32 * w.v * dt; w.x += Math.sin(t + w.p) * 12 * dt; if (w.y > H + 4) { w.y = -4; w.x = Math.random() * W; } ctx.beginPath(); ctx.arc(w.x, w.y, 1 + w.v * 1.2, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
   const z = zoneOf(S.level), p = palette(S.level), walk = respawn > 0 ? 140 : 0;
   if (["marais", "desert", "meca", "bonbon", "neant"].includes(z.key)) {
     const k = z.key, nW = k === "desert" ? 40 : 28;
@@ -5881,7 +5971,7 @@ function drawFx(dt) {
   particles = particles.filter(p => p.life > 0);
   if (particles.length > 160) particles.splice(0, particles.length - 160);
   ctx.textAlign = "center";
-  if (floats.length > 18) floats.splice(0, floats.length - 18);
+  if (floats.length > 7) floats.splice(0, floats.length - 7);
   ctx.lineJoin = "round";
   for (const f of floats) {
     f.age = (f.age || 0) + dt; f.y -= (70 * Math.max(0, 1 - f.age * 1.4) + 14) * dt; f.life -= dt * 0.9;
@@ -5942,8 +6032,10 @@ function update(dt) {
   if (!mon) return;
   if ((mon.hp <= 0 || mon.dying > 0) && !retarget()) return;
   // attaque du chasseur
+  if (!(hero.atkTimer < 10)) hero.atkTimer = 0; // v78.4 : minuteur abîmé (NaN / infini) = le chasseur n'attaquait plus et la Frappe Brume ne se chargeait plus
+  if (!(skill >= 0 && skill <= 100)) skill = isFinite(skill) ? Math.max(0, Math.min(100, skill)) : 0;
   hero.atkTimer -= dt;
-  if (hero.atkTimer <= 0) { hero.atkTimer = 1 / P.spd(); heroAttack(); }
+  if (hero.atkTimer <= 0) { const sp = P.spd(); hero.atkTimer = sp > 0 && isFinite(sp) ? 1 / sp : 1; heroAttack(); }
   if (!mon || mon.dying > 0 || respawn > 0) return;
   bossSpecial(dt); if (mon.charge) mon.shake = 0.06;
   if (hero.dead > 0) return;
@@ -6253,7 +6345,22 @@ function updateBagTab() {
 }
 
 let toastT;
-function toast(msg, force) { if (arenaOn && !force) return; const t = $("toast"); t.innerHTML = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
+// v78.4 : messages en file d'attente — chacun reste lisible, les doublons sont regroupés (×2, ×3…), quand plusieurs attendent, chacun reste moins longtemps (6 en attente au plus)
+let toastQ = [], toastCur = null;
+function toast(msg, force) {
+  if (arenaOn && !force) return; msg = String(msg);
+  if (toastCur && toastCur.m === msg) { toastCur.n++; toastShow(toastCur); return; }
+  const q = toastQ.find(x => x.m === msg); if (q) { q.n++; return; }
+  toastQ.push({ m: msg, n: 1 }); if (toastQ.length > 6) toastQ.shift();
+  if (!toastCur) toastNext();
+}
+function toastShow(x) { const t = $("toast"); t.innerHTML = x.m + (x.n > 1 ? " <b style='color:#ffd166'>×" + x.n + "</b>" : ""); t.classList.add("show"); }
+function toastNext() {
+  const t = $("toast"), x = toastQ.shift(); clearTimeout(toastT);
+  if (!x) { toastCur = null; t.classList.remove("show"); return; }
+  toastCur = x; toastShow(x);
+  toastT = setTimeout(() => { if (toastQ.length) { t.classList.remove("show"); toastT = setTimeout(toastNext, 220); } else toastNext(); }, toastQ.length ? 1500 : 2400);
+}
 const mq = [];
 function closeModal() { $("modal").style.display = "none"; if (mq.length) setTimeout(() => { if ($("modal").style.display !== "flex" && mq.length) modal(...mq.shift()); }, 160); }
 let modalForce = false;
@@ -6413,21 +6520,36 @@ function titleLoop(now) {
     HC = heroColors(); const V = heroImgReady() ? heroVariant() : null, hx = W * 0.24, mxT = W * 0.56, cx = W * 0.86, cy = gy;
     // sol
     g.save(); g.translate(W / 2, gy); g.scale(1, 0.16); const gr = g.createRadialGradient(0, 0, 4, 0, 0, W * 0.5); gr.addColorStop(0, "rgba(150,110,255,.30)"); gr.addColorStop(1, "rgba(150,110,255,0)"); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, W * 0.5, 0, Math.PI * 2); g.fill(); g.restore();
-    // coffre AFK
-    const fill = afkFill(), open = Math.min(1, fill * 1.4);
-    g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(cx, cy + 2, 24, 6, 0, 0, Math.PI * 2); g.fill();
-    if (fill > 0.05) { g.save(); g.globalAlpha = 0.35 + 0.25 * Math.sin(t * 3); const gl = g.createRadialGradient(cx, cy - 22, 2, cx, cy - 22, 40); gl.addColorStop(0, "rgba(255,210,110,.9)"); gl.addColorStop(1, "rgba(255,210,110,0)"); g.fillStyle = gl; g.fillRect(cx - 40, cy - 62, 80, 80); g.restore(); }
-    const box = (x, y, w, h, col) => { g.fillStyle = col; g.beginPath(); g.roundRect(x, y, w, h, 3); g.fill(); g.lineWidth = 2; g.strokeStyle = "#1a1020"; g.stroke(); };
+    // coffre AFK — v78.4 : « reliquaire de Brume » (pierre sombre, bords dorés, rune et cristal lumineux, brume qui s'échappe)
+    const fill = afkFill(), open = Math.min(1, fill * 1.4), pulse = 0.5 + 0.5 * Math.sin(t * 3);
+    g.fillStyle = "rgba(0,0,0,.4)"; g.beginPath(); g.ellipse(cx, cy + 2, 26, 6, 0, 0, Math.PI * 2); g.fill();
+    if (fill > 0.05) { g.save(); g.globalAlpha = (0.3 + 0.35 * pulse) * Math.min(1, fill * 1.5) * (fill >= 1 ? 1.4 : 1); const gl = g.createRadialGradient(cx, cy - 20, 2, cx, cy - 20, 46); gl.addColorStop(0, "rgba(190,130,255,.9)"); gl.addColorStop(1, "rgba(190,130,255,0)"); g.fillStyle = gl; g.fillRect(cx - 50, cy - 70, 100, 80); g.restore(); }
     const shake = fill >= 1 ? Math.sin(t * 22) * (Math.sin(t * 1.7) > 0.6 ? 1.6 : 0) : 0;
     g.save(); g.translate(shake, 0);
-    box(cx - 22, cy - 24, 44, 24, "#8a5530"); g.fillStyle = "#e8b84a"; g.fillRect(cx - 22, cy - 15, 44, 4); g.fillRect(cx - 3, cy - 24, 6, 24);
-    if (open > 0.3) { g.fillStyle = "#ffe08a"; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(cx - 12 + i * 8, cy - 25 - Math.sin(t * 4 + i) * 1.5, 3, 0, Math.PI * 2); g.fill(); } }
-    g.save(); g.translate(cx - 22, cy - 24); g.rotate(-0.35 * open); box(0, -12, 44, 12, "#9a6236"); g.fillStyle = "#e8b84a"; g.fillRect(0, -6, 44, 3); g.restore();
-    g.fillStyle = "#e8b84a"; g.beginPath(); g.arc(cx, cy - 13, 3.2, 0, Math.PI * 2); g.fill();
+    const stone = (y0, y1) => { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, "#6a46a8"); gr.addColorStop(1, "#24173f"); return gr; };
+    // corps
+    g.fillStyle = stone(cy - 24, cy); g.beginPath(); g.roundRect(cx - 23, cy - 24, 46, 24, 4); g.fill();
+    g.lineWidth = 2; g.strokeStyle = "#0e0a1c"; g.stroke();
+    g.strokeStyle = "#d9b25a"; g.lineWidth = 1.6; g.beginPath(); g.roundRect(cx - 20.5, cy - 21.5, 41, 19, 3); g.stroke(); // liseré doré
+    g.fillStyle = "#d9b25a"; for (const [x, y] of [[-23, -24], [17, -24], [-23, -6], [17, -6]]) { g.beginPath(); g.roundRect(cx + x, cy + y, 6, 6, 1.5); g.fill(); } // coins
+    // rune lumineuse
+    g.save(); g.globalAlpha = 0.45 + 0.55 * Math.max(fill, pulse * 0.4); g.strokeStyle = "#c79bff"; g.shadowColor = "#b07cff"; g.shadowBlur = 8; g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(cx - 9, cy - 6); g.lineTo(cx - 5, cy - 16); g.moveTo(cx + 9, cy - 6); g.lineTo(cx + 5, cy - 16); g.moveTo(cx - 12, cy - 11); g.lineTo(cx - 7, cy - 11); g.moveTo(cx + 12, cy - 11); g.lineTo(cx + 7, cy - 11); g.stroke(); g.restore();
+    // brume et cristaux qui s'échappent quand il se remplit
+    if (open > 0.3) { for (let i = 0; i < 5; i++) { const ph = (t * 0.6 + i / 5) % 1, x = cx - 14 + i * 7 + Math.sin(t * 2 + i) * 3, y = cy - 27 - ph * 22;
+      g.globalAlpha = (1 - ph) * 0.8; g.fillStyle = i % 2 ? "#e3d0ff" : "#8fe9ff"; g.beginPath(); g.moveTo(x, y - 3); g.lineTo(x + 2, y); g.lineTo(x, y + 3); g.lineTo(x - 2, y); g.closePath(); g.fill(); }
+      g.globalAlpha = 0.35 * open; const mist = g.createRadialGradient(cx, cy - 28, 2, cx, cy - 28, 26); mist.addColorStop(0, "rgba(220,200,255,.8)"); mist.addColorStop(1, "rgba(220,200,255,0)"); g.fillStyle = mist; g.beginPath(); g.ellipse(cx, cy - 28, 26, 10, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; }
+    // couvercle bombé
+    g.save(); g.translate(cx - 23, cy - 24); g.rotate(-0.35 * open);
+    g.fillStyle = stone(-14, 0); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -6); g.quadraticCurveTo(23, -18, 46, -6); g.lineTo(46, 0); g.closePath(); g.fill(); g.lineWidth = 2; g.strokeStyle = "#0e0a1c"; g.stroke();
+    g.strokeStyle = "#d9b25a"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(2, -5); g.quadraticCurveTo(23, -15.5, 44, -5); g.stroke(); g.restore();
+    // serrure : cristal violet
+    g.save(); g.shadowColor = "#b07cff"; g.shadowBlur = 6 + 8 * pulse * Math.max(0.3, fill); g.fillStyle = "#b98cff"; g.beginPath(); g.moveTo(cx, cy - 18); g.lineTo(cx + 4, cy - 13); g.lineTo(cx, cy - 8); g.lineTo(cx - 4, cy - 13); g.closePath(); g.fill();
+    g.fillStyle = "#f2e8ff"; g.beginPath(); g.moveTo(cx - 1, cy - 16); g.lineTo(cx + 1.5, cy - 13.5); g.lineTo(cx - 1, cy - 12.5); g.closePath(); g.fill(); g.restore();
     g.restore();
     // barre de remplissage + texte
     g.fillStyle = "rgba(10,8,24,.75)"; g.beginPath(); g.roundRect(cx - 26, cy - 54, 52, 7, 3.5); g.fill();
-    g.fillStyle = fill >= 1 ? "#52ffa0" : "#ffd166"; g.beginPath(); g.roundRect(cx - 26, cy - 54, 52 * Math.max(0.07, fill), 7, 3.5); g.fill();
+    g.fillStyle = fill >= 1 ? "#d0a8ff" : "#9b6cf0"; g.beginPath(); g.roundRect(cx - 26, cy - 54, 52 * Math.max(0.07, fill), 7, 3.5); g.fill(); // v78.4 : barre violette (couleur de la Brume)
     const hh = Math.floor((+S.afk || 0) / 3600), mm = Math.floor((+S.afk || 0) % 3600 / 60);
     g.font = "bold 10px system-ui"; g.textAlign = "center"; g.fillStyle = "#f0eaff"; g.fillText(fill >= 1 ? "PLEIN !" : hh + " h " + String(mm).padStart(2, "0"), cx, cy - 59);
     g.font = "bold 9px system-ui"; g.fillStyle = "#c8b8f0"; g.fillText("COFFRE AFK", cx, cy + 13);
@@ -7237,7 +7359,7 @@ function refreshCust() {
   $("rr1").onclick = () => doReroll(1); $("rr10").onclick = () => doReroll(10); $("rrBuy").onclick = buyReroll; $("rrAll").onclick = showRaces;
   $("custBody").querySelectorAll("[data-sex]").forEach(b => b.onclick = () => { L.sex = b.dataset.sex; sfx("buy"); refreshCust(); });
   $("auraRace").onclick = () => { L.auraRace = true; sfx("buy"); refreshCust(); };
-  $("custBody").querySelectorAll("[data-sc]").forEach(b => b.onclick = () => { const i = +b.dataset.sc; if (!scarfOwned(i)) { toast("Écharpe à acheter dans 🛡️ Clan → Boutique (écus de clan)"); return; } L.scarf = i; sfx("buy"); refreshCust(); });
+  $("custBody").querySelectorAll("[data-sc]").forEach(b => b.onclick = () => { const i = +b.dataset.sc; if (!scarfOwned(i) && i === 11) { toast("🎄 Écharpe d'hiver : le grand cadeau du calendrier de l'Avent (24 décembre)"); return; } if (!scarfOwned(i)) { toast("Écharpe à acheter dans 🛡️ Clan → Boutique (écus de clan)"); return; } L.scarf = i; sfx("buy"); refreshCust(); });
   $("cuPseudo").onchange = () => { S.pseudo = ($("cuPseudo").value || "").replace(/[<>"]/g, "").trim().slice(0, 14) || "Chasseur"; save(); };
   $("custBody").querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
     const k = b.dataset.k, i = +b.dataset.i;
@@ -7640,6 +7762,15 @@ $("custPanel").onclick = e => { if (e.target.id === "custPanel") closeCust(); };
 
 /* ================== NOUVEAUTÉS (journal des mises à jour) ================== */
 const NEWS = [
+  { v: 78.4, d: "La Brume d'hiver", l: [
+    "🎄 <b>Noël : « La Brume d'hiver »</b> du 1er décembre au 6 janvier : un <b>calendrier de l'Avent</b> de 24 cases (bannière sur l'accueil, et Journal → Événements), de la neige, des bonnets rouges… et le 24, l'<b>écharpe d'hiver</b>, le titre <b>« Chasseur des neiges »</b> et 20 Cristaux. Une case oubliée ? Tu peux l'ouvrir jusqu'au 6 janvier.",
+    "🧭 <b>Écran mieux rangé</b> : compétences, pouvoir de race et Frappe Brume dans une rangée sous le combat, les 4 tuiles de l'accueil sur une ligne, chiffres de dégâts plus petits et mieux répartis.",
+    "💬 <b>Donne ton avis</b> : nouveau bouton « Avis » sous les Nouveautés (et dans ⚙️ Options) pour nous envoyer tes idées et tes remarques.",
+    "📸 <b>Carte de chasseur</b> (Chasseur → Héros) : une belle image de ton chasseur et de ta progression, à partager ou à enregistrer.",
+    "🎁 <b>Cadeau de bienvenue</b> pour les nouveaux chasseurs après 10 minutes de jeu.",
+    "🧰 Le <b>coffre AFK</b> a une nouvelle apparence : le reliquaire de Brume.",
+    "📨 Les <b>messages</b> s'affichent un par un en haut de l'écran, et les messages en double sont regroupés (×N) ; fusion auto et sac plein sont résumés toutes les 30 s.",
+    "⚡ Correction : la <b>Frappe Brume</b> ne peut plus rester bloquée sans se charger."] },
   { v: 78.3, d: "Nouvelles icônes", l: [
     "🎨 <b>Nouvelles icônes illustrées</b> partout : barre du bas, compétences, barre du haut, écran titre, statistiques du chasseur, Journal (événements, quêtes, succès) et boutons du Sac.",
     "🎒 L'<b>équipement</b> est maintenant dessiné en grand dans sa case, et la <b>rareté</b> de chaque objet a son petit blason en haut à droite (aussi dans la fiche de l'objet).",
@@ -7901,12 +8032,39 @@ function openNews() {
 $("homeBtn").innerHTML = ic("home"); $("homeBtn").onclick = e => { e.stopPropagation(); backToTitle(); };
 $("newsBtn").onclick = e => { e.stopPropagation(); openNews(); };
 $("newsOpt").onclick = openNews;
+// v78.4 : avis des joueurs (bug, idée…) → table Supabase lue par les créateurs. Joint : version, mode, niveau, appareil, pseudo du classement.
+let avisKind = "bug", avisLast = 0;
+const avisDevice = () => { const u = navigator.userAgent; return ((u.match(/iPhone|iPad|Android|Windows|Macintosh|Linux/) || ["autre"])[0] + (matchMedia("(display-mode: standalone)").matches || navigator.standalone ? " (appli)" : "")).slice(0, 30); };
+function openAvis() {
+  const k = [["bug", "🐛 Bug"], ["idee", "💡 Idée"], ["autre", "💬 Autre"]];
+  modal("💬 Donner mon avis", "Un bug, une idée, un mot pour nous ? On lit tout !<br><br><span class='cuChips'>" + k.map(([id, t]) => "<button class='smallBtn" + (avisKind === id ? " on" : "") + "' data-avk='" + id + "'>" + t + "</button>").join(" ") + "</span>" +
+    "<textarea id='avisTxt' maxlength='500' rows='5' style='width:100%;margin-top:10px;box-sizing:border-box;border-radius:10px;border:1px solid #3a3160;background:#14102a;color:#ece6ff;padding:8px;font:inherit' placeholder='Écris ton message…'></textarea>" +
+    "<div style='display:flex;justify-content:space-between;font-size:11px;color:#9a98ad'><span id='avisSt'></span><span id='avisN'>0 / 500</span></div>" +
+    "<small style='color:#9a98ad'>Envoyé avec : version du jeu, mode, niveau, type d'appareil" + (S.rankName ? " et ton pseudo du classement" : "") + ". Aucune autre donnée.</small>",
+    [{ t: "Annuler", alt: true }, { t: "Envoyer", keep: true, f: avisSend }]);
+  document.querySelectorAll("[data-avk]").forEach(b => b.onclick = () => { avisKind = b.dataset.avk; document.querySelectorAll("[data-avk]").forEach(x => x.classList.toggle("on", x === b)); });
+  const ta = $("avisTxt"); ta.oninput = () => { $("avisN").textContent = ta.value.length + " / 500"; };
+}
+function avisSend() {
+  const st = t => { const e = $("avisSt"); if (e) e.innerHTML = t; }, msg = ($("avisTxt").value || "").trim();
+  if (msg.length < 3) { st("<span class='worse'>Écris au moins quelques mots.</span>"); return; }
+  if (!ONLINE) { st("<span class='worse'>Possible seulement sur le site du jeu.</span>"); return; }
+  if (!navigator.onLine) { st("<span class='worse'>Pas de connexion internet.</span>"); return; }
+  if (Date.now() - avisLast < 60000) { st("<span class='worse'>Attends un peu avant d'en renvoyer un.</span>"); return; }
+  st("Envoi…");
+  cloudRpc("brumeria_feedback_send", { p_key: cloudKey(), p_kind: avisKind, p_msg: msg, p_ver: String(GAME_VER), p_mode: S.mode || 0, p_level: Math.floor(S.maxLevel || 1), p_device: avisDevice(), p_pseudo: S.rankName || null })
+    .then(r => {
+      if (r && r.ok) { avisLast = Date.now(); closeModal(); sfx("rare"); toast("💬 Merci ! Ton message est bien arrivé."); return; }
+      const e = r && r.err; st("<span class='worse'>" + (e === "trop_tot" ? "Tu as déjà envoyé un message il y a peu : réessaie dans quelques minutes." : e === "message" ? "Message trop court ou trop long." : "Envoi impossible, réessaie plus tard.") + "</span>");
+    }).catch(e => st("<span class='worse'>" + (/404/.test(String(e)) ? "🛠️ Les avis arrivent bientôt !" : "Envoi impossible : vérifie internet.") + "</span>"));
+}
+$("avisBtn").onclick = openAvis; $("avisTBtn").onclick = e => { e.stopPropagation(); openAvis(); };
 $("newsClose").onclick = () => $("newsPanel").classList.remove("show");
 $("newsPanel").onclick = e => { if (e.target.id === "newsPanel") $("newsPanel").classList.remove("show"); };
 if ((S.seenVer || 0) >= NEWS[0].v) $("newsDot").style.display = "none";
 
 /* ================== MISES À JOUR ================== */
-const GAME_VER = 78.3, ONLINE = location.protocol.startsWith("http");
+const GAME_VER = 78.4, ONLINE = location.protocol.startsWith("http");
 let swReg = null, updAsked = false, lastUpdCheck = 0;
 if ("serviceWorker" in navigator && ONLINE) navigator.serviceWorker.register("sw.js").then(r => { swReg = r; r.update().catch(() => {}); }).catch(() => {});
 function applyUpdate() {
