@@ -675,7 +675,7 @@
       <div class="optSec">📦 Jeu et compte</div>
       <div class="opt"><span>📜 Nouveautés</span><button class="smallBtn" id="newsOpt">Voir</button></div>
       <div class="opt"><span>💬 Donner mon avis</span><button class="smallBtn" id="avisBtn">Écrire</button></div>
-      <div class="opt"><span>🔄 Version <b>v78.4</b></span><button class="smallBtn" id="updBtn">Mettre à jour</button></div>
+      <div class="opt"><span>🔄 Version <b>v78.5</b></span><button class="smallBtn" id="updBtn">Mettre à jour</button></div>
       <div class="opt"><span>🔑 Transférer ma partie</span><span><button class="smallBtn" id="sendBtn">Envoyer</button> <button class="smallBtn" id="recvBtn">Récupérer</button></span></div>
       <div class="opt"><span>☁️ Sauvegarde en ligne <small id="cloudInfo" style="color:#9a98ad"></small></span><span><button class="smallBtn" id="cloudBtn">Ma clé</button> <button class="smallBtn" id="cloudGet">Récupérer</button></span></div>
       <div class="opt"><span>🛟 Sauvegardes de secours</span><button class="smallBtn" id="bakBtn">Voir</button></div>
@@ -685,7 +685,7 @@
       <div class="optSec">⚙️ Autre</div>
       <div class="opt"><span>📘 Tutoriel</span><button class="smallBtn" id="tutoAgain">Revoir</button></div>
       <div class="opt"><span>Recommencer à zéro</span><button class="smallBtn danger" id="resetBtn">Effacer</button></div>
-      <p style="font-size:12px;color:#777;text-align:center;margin-top:14px">Brumeria v78.4 — sauvegarde automatique</p>
+      <p style="font-size:12px;color:#777;text-align:center;margin-top:14px">Brumeria v78.5 — sauvegarde automatique</p>
     </div>
   </div>
   </div>
@@ -710,7 +710,7 @@
     </div>
   </div>
   <div id="tsLore"><b id="tsLoreTitle"></b><span id="tsLoreTxt"></span></div>
-  <div class="tsVer">v78.4</div></div>
+  <div class="tsVer">v78.5</div></div>
 <div id="clanPanel"><div id="custBox"><div id="custHead">🛡️ Clan</div><button id="clanClose" aria-label="Fermer">✕</button><div id="clanBody" style="overflow-y:auto;padding:6px 14px 10px"></div></div></div>
 <div id="rankPanel"><div id="custBox"><div id="custHead">🏆 Classement mondial</div><button id="rankClose" aria-label="Fermer">✕</button><div id="rankBody" style="overflow-y:auto;padding:6px 14px 12px"></div></div></div>
 <div id="custPanel"><div id="custBox"><div id="custHead">👤 Ton chasseur</div><button id="custClose" aria-label="Fermer">✕</button><div id="custPrevWrap"><canvas id="custPrev"></canvas></div><div id="custBody"></div><button id="custDone">Terminé</button></div></div>
@@ -6354,7 +6354,12 @@ function toast(msg, force) {
   toastQ.push({ m: msg, n: 1 }); if (toastQ.length > 6) toastQ.shift();
   if (!toastCur) toastNext();
 }
-function toastShow(x) { const t = $("toast"); t.innerHTML = x.m + (x.n > 1 ? " <b style='color:#ffd166'>×" + x.n + "</b>" : ""); t.classList.add("show"); }
+function toastShow(x) { const t = $("toast"); t.innerHTML = x.m + (x.n > 1 ? " <b style='color:#ffd166'>×" + x.n + "</b>" : ""); toastPlace(t); t.classList.add("show"); }
+// v78.4.1 : le message se pose en BAS de la zone de combat (sur le sol, au-dessus des compétences) : il ne cache plus le monstre,
+// ses chiffres de dégâts, ni les boutons. Hors combat (écran titre, Arène, plein écran…), il garde sa place habituelle.
+function toastPlace(t) { t.style.top = ""; try { const sc = $("scene"), r = sc && sc.getBoundingClientRect();
+  if (!r || r.height < 120 || document.body.classList.contains("tsOn") || document.body.classList.contains("arOn") || document.body.classList.contains("custOn")) return;
+  t.style.top = Math.max(8, Math.round(r.bottom - t.offsetHeight - 10)) + "px"; } catch (e) {} }
 function toastNext() {
   const t = $("toast"), x = toastQ.shift(); clearTimeout(toastT);
   if (!x) { toastCur = null; t.classList.remove("show"); return; }
@@ -7762,6 +7767,8 @@ $("custPanel").onclick = e => { if (e.target.id === "custPanel") closeCust(); };
 
 /* ================== NOUVEAUTÉS (journal des mises à jour) ================== */
 const NEWS = [
+  { v: 78.5, d: "Messages mieux placés", l: [
+    "📨 Les <b>messages</b> s'affichent maintenant en bas de la zone de combat : ils ne cachent plus le monstre ni les chiffres de dégâts."] },
   { v: 78.4, d: "La Brume d'hiver", l: [
     "🎄 <b>Noël : « La Brume d'hiver »</b> du 1er décembre au 6 janvier : un <b>calendrier de l'Avent</b> de 24 cases (bannière sur l'accueil, et Journal → Événements), de la neige, des bonnets rouges… et le 24, l'<b>écharpe d'hiver</b>, le titre <b>« Chasseur des neiges »</b> et 20 Cristaux. Une case oubliée ? Tu peux l'ouvrir jusqu'au 6 janvier.",
     "🧭 <b>Écran mieux rangé</b> : compétences, pouvoir de race et Frappe Brume dans une rangée sous le combat, les 4 tuiles de l'accueil sur une ligne, chiffres de dégâts plus petits et mieux répartis.",
@@ -8064,7 +8071,7 @@ $("newsPanel").onclick = e => { if (e.target.id === "newsPanel") $("newsPanel").
 if ((S.seenVer || 0) >= NEWS[0].v) $("newsDot").style.display = "none";
 
 /* ================== MISES À JOUR ================== */
-const GAME_VER = 78.4, ONLINE = location.protocol.startsWith("http");
+const GAME_VER = 78.5, ONLINE = location.protocol.startsWith("http");
 let swReg = null, updAsked = false, lastUpdCheck = 0;
 if ("serviceWorker" in navigator && ONLINE) navigator.serviceWorker.register("sw.js").then(r => { swReg = r; r.update().catch(() => {}); }).catch(() => {});
 function applyUpdate() {
