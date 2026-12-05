@@ -35,6 +35,7 @@ Pas de prise de tête : tu peux jouer 2 minutes ou 2 heures, ta progression est 
 - **Événements** (dont Noël : « La Brume d'hiver » et son calendrier de l'Avent), **succès**, **titres**, **apparences** et **clans**.
 - **Classement mondial**, **carte de chasseur** à partager et bouton **💬 Avis** pour nous donner ton idée.
 - **Vitesse ×1 / ×2 / ×3** et 3 niveaux de qualité graphique.
+- **🇫🇷 Français / 🇬🇧 English** : drapeau sur l'écran titre (la langue du téléphone est choisie à la première ouverture).
 
 > Le jeu n'a pas de fin : de nouvelles zones et de nouveaux monstres arrivent avec les mises à jour.
 

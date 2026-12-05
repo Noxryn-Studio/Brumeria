@@ -1,7 +1,7 @@
 // Brumeria : service worker
 // "Réseau d'abord" : on demande toujours la dernière version à GitHub (sans cache),
 // et on garde une copie pour pouvoir jouer hors connexion.
-const CACHE = "brumeria-v37";
+const CACHE = "brumeria-v38";
 const FILES = ["./", "index.html", "brumeria.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "peerjs.min.js"];
 
 self.addEventListener("install", e => {
