@@ -19,9 +19,9 @@ Plus tu avances, plus les créatures sont étranges… et plus le butin est pré
 Brumeria est un jeu **idle / farming** : ton chasseur combat tout seul, toi tu fais les bons choix.
 Pas de prise de tête : tu peux jouer 2 minutes ou 2 heures, ta progression est sauvegardée automatiquement.
 
-- **1 000 niveaux** répartis dans **10 zones**, chacune avec ses décors, sa météo, sa musique et ses monstres.
-- **4 difficultés** : 🌿 Facile, ⚔️ Moyen, 💀 Difficile et 🌑 Cauchemar. Termine le niveau 1000 d'un mode pour débloquer le suivant :
-  les monstres sont plus redoutables, mais les récompenses bien meilleures. Chaque mode garde son propre niveau.
+- **10 zones** qui reviennent tous les 1000 niveaux, de plus en plus sombres, chacune avec ses décors, sa météo, sa musique et ses monstres.
+- **Des niveaux sans fin** : une seule aventure, du niveau 1 à l'infini. Tous les 1000 niveaux, un gardien t'attend et la Brume
+  devient plus dangereuse… et plus généreuse (malédictions de zone et raretés Émeraude, Saphir, Mythique dès le niveau 2001).
 - **⚔️ Arène de Brume** : un mini-jeu où tu déplaces ton chasseur pour survivre aux vagues, seul ou jusqu'à 4 avec un code d'invitation.
 - **🌑 Le Seigneur du Néant** : un boss géant dès le niveau 500, avec une arène à lui, qui revient 3 heures après chaque défaite.
 - **Des vagues de monstres** (jusqu'à 6 à la fois) et des **boss** tous les 10 niveaux.
